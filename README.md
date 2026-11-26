@@ -76,3 +76,11 @@ To design, implement, and deploy a centralized relational Oracle Pluggable Datab
 * Oracle Corporation. (2026). *Oracle Database PL/SQL Language Reference, 19c (E96448-09)*. Oracle Help Center[cite: 6].
 * UCI Machine Learning Repository. (2015). *Online Retail Transactional Dataset*. UCI ML Repository.
 * Zoho Corporation. (2026). *Zoho Inventory System Features and Architecture Documentation*. Zoho Official Documentation[cite: 11].
+
+
+## Phase I - Business Process Modeling
+
+* **Selected Business Process:** End-to-End Retail Order Fulfillment & Automated Inventory Replenishment Process — models how customer POS orders are validated against live Oracle stock balances, how sales deductions trigger autonomous purchase requisitions when stock drops to or below the reorder threshold, and how vendor deliveries replenish inventory with full CRUD audit tracking.
+* **Modeling Tool Used:** Canva
+* **Published Diagram Link:** [View Editable BPMN Swimlane Diagram on Canva](https://canva.link/qgrmftcr01va4dj)
+* **Supporting Explanation Document:** [Business Process Explanation (PDF)](docs/business_process/business_process_explanation.pdf) | [Exported Diagram (PDF)](docs/business_process/business_process_diagram.pdf)
