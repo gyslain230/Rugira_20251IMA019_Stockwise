@@ -1,0 +1,130 @@
+
+TKPROF: Release 21.0.0.0.0 - Development on Thu Dec 3 15:03:41 2026
+
+Copyright (c) 1982, 2021, Oracle and/or its affiliates.  All rights reserved.
+
+Trace file: orcl_ora_26268_SW_TX2_OPT.trc
+Sort options: prsela  exeela  fchela  
+********************************************************************************
+count    = number of times OCI procedure was executed
+cpu      = cpu time in seconds executing 
+elapsed  = elapsed time in seconds executing
+disk     = number of physical reads of buffers from disk
+query    = number of buffers gotten for consistent read
+current  = number of buffers gotten in current mode (usually for update)
+rows     = number of rows processed by the fetch or execute call
+********************************************************************************
+
+DECLARE
+    v_cnt NUMBER;
+BEGIN
+    FOR i IN 1 .. 200 LOOP
+        EXECUTE IMMEDIATE 'SELECT COUNT(*) FROM orders WHERE rownum <= :b_lim'
+        INTO v_cnt USING i;
+    END LOOP;
+END;
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.01       0.00          0          0          0           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.01       0.01          0          0          0           1
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 110  
+********************************************************************************
+
+SQL ID: d8pxdhmcyj4fk Plan Hash: 3090484321
+
+SELECT COUNT(*) 
+FROM
+ orders WHERE rownum <= :b_lim
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute    200      0.00       0.00          0          0          0           0
+Fetch      200      0.00       0.00          0       2404          0         200
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total      401      0.00       0.00          0       2404          0         200
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 110     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  SORT AGGREGATE (cr=12 pr=0 pw=0 time=78 us starts=1)
+         1          1          1   COUNT STOPKEY (cr=12 pr=0 pw=0 time=69 us starts=1)
+         1          1          1    INDEX FAST FULL SCAN IDX_ORDERS_STATUS_DATE (cr=12 pr=0 pw=0 time=60 us starts=1 cost=2 size=0 card=1)(object id 76013)
+
+********************************************************************************
+
+SQL ID: 0pgs023t72bmb Plan Hash: 0
+
+ALTER SESSION SET SQL_TRACE = FALSE
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0          0           0
+
+Misses in library cache during parse: 0
+Parsing user id: 110  
+
+
+
+********************************************************************************
+
+OVERALL TOTALS FOR ALL NON-RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        2      0.00       0.00          0          0          0           0
+Execute      2      0.01       0.00          0          0          0           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        4      0.01       0.01          0          0          0           1
+
+Misses in library cache during parse: 1
+
+
+OVERALL TOTALS FOR ALL RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute    200      0.00       0.00          0          0          0           0
+Fetch      200      0.00       0.00          0       2404          0         200
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total      401      0.00       0.00          0       2404          0         200
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+
+    3  user  SQL statements in session.
+    0  internal SQL statements in session.
+    3  SQL statements in session.
+********************************************************************************
+Trace file: orcl_ora_26268_SW_TX2_OPT.trc
+Trace file compatibility: 12.2.0.0
+Sort options: prsela  exeela  fchela  
+       1  session in tracefile.
+       3  user  SQL statements in trace file.
+       0  internal SQL statements in trace file.
+       3  SQL statements in trace file.
+       3  unique SQL statements in trace file.
+     667  lines in trace file.
+       0  elapsed seconds in trace file.
+
+

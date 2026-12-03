@@ -1,7 +1,7 @@
 -- ============================================================================
 -- Student Name : Rugira Gyslain
 -- Student ID   : 20251IMA019
--- Group        : Group [A/B/C/D - UPDATE WITH YOUR GROUP]
+-- Group        : Group B
 -- Course       : INSY 8311 - Database Development with PL/SQL
 -- Instructor   : Eric Maniraguha
 -- Project      : StockWise - Multi-Branch Retail Inventory & Automated Reorder System
