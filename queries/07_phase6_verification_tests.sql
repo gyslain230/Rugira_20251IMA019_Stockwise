@@ -1,43 +1,63 @@
 /*
- * Author      : Rugira Gyslain
- * Student ID  : 20251IMA019
- * Group       : B
- * Project     : StockWise Inventory & Retail Management System (TUE_20251IMA019_GYSLAIN_SW_DB)
- * File        : queries/07_phase6_verification_tests.sql
- * Description : Executes all required Phase VI tests for screenshot evidence.
+- Author      : Rugira Gyslain
+- Student ID  : 20251IMA019
+- Group       : B
+- Project     : StockWise Inventory & Retail Management System (TUE_20251IMA019_GYSLAIN_SW_DB)
+- File        : queries/07_phase6_verification_tests.sql
+- Description : Executes all required Phase VI tests for screenshot evidence.
  */
 
 SET SERVEROUTPUT ON SIZE UNLIMITED;
 SELECT USER AS current_user, SYS_CONTEXT('USERENV', 'CON_NAME') AS pdb_name, SYSDATE FROM dual;
-
--- Check exact columns of PRODUCTS and CUSTOMERS before running DML tests
-SELECT table_name, column_name, data_type, nullable
-FROM user_tab_columns
-WHERE table_name IN ('PRODUCTS', 'CUSTOMERS')
-ORDER BY table_name, column_id;
 
 -- ============================================================================
 -- TEST 1: Weekday INSERT, UPDATE, DELETE are DENIED (uses real weekday SYSDATE)
 -- ============================================================================
 EXEC pkg_dml_guard.clear_test_date;
 
--- Replace the placeholder column names below with your exact columns from the query above:
--- INSERT INTO products (...) VALUES (...);
--- UPDATE products SET <col_name> = <col_name> WHERE ROWNUM = 1;
--- DELETE FROM products WHERE ROWNUM = 1;
+INSERT INTO products (
+    product_id, stock_code, description, unit_price,
+    current_stock_level, reorder_level, safety_stock, is_active
+) VALUES (
+    999901, 'SW-TEST-901', 'Weekday Trigger Test Item', 25.00,
+    50, 10, 5, 1
+);
+
+UPDATE products
+SET unit_price = unit_price
+WHERE ROWNUM = 1;
+
+DELETE FROM products
+WHERE ROWNUM = 1;
 
 -- ============================================================================
 -- TEST 2: Weekend INSERT is ALLOWED (simulate Saturday, 2026-12-05)
 -- ============================================================================
 EXEC pkg_dml_guard.set_test_date(DATE '2026-12-05');
--- Run a valid INSERT into PRODUCTS or CUSTOMERS here, then COMMIT (or ROLLBACK after verifying log).
+
+INSERT INTO products (
+    product_id, stock_code, description, unit_price,
+    current_stock_level, reorder_level, safety_stock, is_active
+) VALUES (
+    999902, 'SW-TEST-902', 'Weekend Allowed Test Item', 25.00,
+    50, 10, 5, 1
+);
+
+COMMIT;
 
 -- ============================================================================
 -- TEST 3: Holiday INSERT is DENIED (simulate Saturday, 2026-12-26 = Boxing Day)
 --   Because Dec 26, 2026 is a SATURDAY, denial proves the HOLIDAY rule fired, not weekday rule!
 -- ============================================================================
 EXEC pkg_dml_guard.set_test_date(DATE '2026-12-26');
--- Run the exact same INSERT into PRODUCTS or CUSTOMERS here -> MUST fail with ORA-20001 (Boxing Day)!
+
+INSERT INTO products (
+    product_id, stock_code, description, unit_price,
+    current_stock_level, reorder_level, safety_stock, is_active
+) VALUES (
+    999903, 'SW-TEST-903', 'Holiday Denied Test Item', 25.00,
+    50, 10, 5, 1
+);
 
 -- Always reset test date back to real SYSDATE
 EXEC pkg_dml_guard.clear_test_date;
