@@ -1,10 +1,10 @@
 # Phase VI Report — Advanced Programming and Auditing
 
-- **Student Name:** Gyslain [Full Name]
+- **Student Name:** Rugira Gyslain 
 - **Student ID:** 20251IMA019
 - **Course:** INSY 8311 — Database Development with PL/SQL
 - **Instructor:** Eric Maniraguha
-- **Group:** [Group A/B/C/D - Tuesday]
+- **Group:** B
 - **Project:** StockWise Inventory & Retail Management System
 - **PDB Name:** `TUE_20251IMA019_GYSLAIN_SW_DB`
 - **Schema Owner:** `GYSLAIN_ADMIN`
@@ -41,7 +41,7 @@ Because the `SELECT` statements ran inside PL/SQL `EXECUTE IMMEDIATE`, TKPROF ca
 | **Outer PL/SQL Block CPU / Elapsed (s)** | 0.08 s / 0.08 s | 0.01 s / 0.01 s |
 
 **Key Findings & Optimization Conclusions:**
-1. **Hard-Parse Elimination:** Concatenating literal numbers in Transaction 1 generated **205 unique SQL statements** and **202 library cache misses**, spending **0.39 seconds** purely on hard parsing. Parameterizing with `:b_lim` in Transaction 2 reduced parsing to **1 parse and 200 executions** of a single shared cursor (`SQL ID: d8pxdhmcyj4fk`), cutting parse time to **0.00 s** and making the outer PL/SQL block **8x faster** (0.08 s $\rightarrow$ 0.01 s).
+1. **Hard-Parse Elimination:** Concatenating literal numbers in Transaction 1 generated **205 unique SQL statements** and **202 library cache misses**, spending **0.39 seconds** purely on hard parsing. Parameterizing with `:b_lim` in Transaction 2 reduced parsing to **1 parse and 200 executions** of a single shared cursor (`SQL ID: d8pxdhmcyj4fk`), cutting parse time to **0.00 s** and making the outer PL/SQL block **8x faster** (0.08 s → 0.01 s).
 2. **Execution Plan Stability:** In Transaction 1, Oracle switched execution plans mid-loop depending on literal cardinality (`IDX_ORDERS_STATUS_DATE` for `rownum <= 181` vs. `PK_ORDERS` for `rownum >= 182`). Bind variables in Transaction 2 locked in a single consistent execution plan (`Plan Hash: 3090484321`).
 3. **Recommended Changes:** Enforce bind variables across all dynamic PL/SQL and application queries, replace row-by-row PL/SQL loops with set-based SQL or `BULK COLLECT`/`FORALL`, and maintain targeted composite indexes (such as `IDX_ORDERS_STATUS_DATE`) so aggregate queries resolve via index fast full scans without full table scans.
 
@@ -72,4 +72,27 @@ To test weekend and holiday behavior on a normal weekday without altering instan
 ---
 
 ## Appendix — Screenshot Evidence
-Insert screenshots from `screenshots/` (each visibly displaying `TUE_20251IMA019_GYSLAIN_SW_DB`), then export this document to `docs/phase6_report.pdf`.
+
+### 1. Weekday DML Denied (`queries/07_phase6_verification_tests.sql` — Test 1)
+![Weekday DML Denied](../screenshots/phase_6/test_1.png)
+
+### 2. Weekend Insert Allowed (`queries/07_phase6_verification_tests.sql` — Test 2)
+![Weekend Insert Allowed](../screenshots/phase_6/test_2.png)
+
+### 3. Public Holiday Insert Denied (`queries/07_phase6_verification_tests.sql` — Test 3)
+![Holiday Insert Denied](../screenshots/phase_6/test_3.png)
+
+### 4. DML Audit Log Entries (`queries/06_audit_log_queries.sql`)
+![Audit Log Entries](../screenshots/phase_6/06_audit_log_queries.png)
+
+### 5. SQL Trace & TKPROF Comparison (`trace/tx1_tkprof.txt` vs. `trace/tx2_tkprof.txt`)
+![TKPROF Comparison](../screenshots/phase_6/tx1_and_tx2_tkprof.png)
+
+### 6. SQL Injection Attempt Blocked (`queries/07_phase6_verification_tests.sql` — Test 6)
+![SQL Injection Blocked](../screenshots/phase_6/test_6.png)
+
+### 7. Unauthorized User Blocked (`queries/07_phase6_verification_tests.sql` — Test 7 as `SW_VIEWER`)
+![Unauthorized User Blocked](../screenshots/phase_6/test_7.png)
+
+### 8. Trigger Compilation & Enabled Status (`plsql/triggers/03_triggers_simple_and_compound.sql`)
+![Triggers Valid Status](../screenshots/phase_6/08_triggers_valid_status.png)

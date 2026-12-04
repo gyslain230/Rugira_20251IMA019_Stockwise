@@ -1,7 +1,7 @@
 /*
  * Author      : Gyslain [Full Name]
  * Student ID  : 20251IMA019
- * Group       : [Group A/B/C/D - Tuesday]
+ * Group       : B
  * Project     : StockWise Inventory & Retail Management System (TUE_20251IMA019_GYSLAIN_SW_DB)
  * File        : trace/05_sql_trace_transactions.sql
  * Description : Traces two contrasting transactions with SQL Trace for TKPROF comparison.
