@@ -16,13 +16,12 @@ CREATE ROLE role_sw_readonly;
 CREATE ROLE role_sw_clerk;
 CREATE ROLE role_sw_auditor;
 
-CREATE USER sw_viewer IDENTIFIED BY "Viewer#2026"
+CREATE USER sw_viewer IDENTIFIED BY ENV('SW_VIEWER_PASSWORD')
     DEFAULT TABLESPACE users QUOTA 0M ON users;
-CREATE USER sw_clerk  IDENTIFIED BY "Clerk#2026"
+CREATE USER sw_clerk  IDENTIFIED BY ENV('SW_CLERK_PASSWORD')
     DEFAULT TABLESPACE users QUOTA 5M ON users;
-CREATE USER sw_auditor IDENTIFIED BY "Auditor#2026"
+CREATE USER sw_auditor IDENTIFIED BY ENV('SW_AUDITOR_PASSWORD')
     DEFAULT TABLESPACE users QUOTA 0M ON users;
-
 GRANT CREATE SESSION TO sw_viewer, sw_clerk, sw_auditor;
 GRANT role_sw_readonly TO sw_viewer;
 GRANT role_sw_clerk    TO sw_clerk;
