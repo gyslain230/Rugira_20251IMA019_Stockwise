@@ -84,3 +84,16 @@ To design, implement, and deploy a centralized relational Oracle Pluggable Datab
 * **Modeling Tool Used:** Canva
 * **Published Diagram Link:** [View Editable BPMN Swimlane Diagram on Canva](https://canva.link/qgrmftcr01va4dj)
 * **Supporting Explanation Document:** [Business Process Explanation (PDF)](docs/business_process/business_process_explanation.pdf) | [Exported Diagram (PDF)](docs/business_process/business_process_diagram.pdf)
+
+
+
+##  PL/SQL, Triggers & Security Summary
+* **Procedures, Functions & Packages (`plsql/procedures/`, `plsql/functions/`, `plsql/packages/`):** Encapsulate order processing, stock deductions, reorder queueing, and policy date lookups with structured exception handling and TKPROF trace evidence in [`trace/`](trace/).
+* **Weekday & Holiday Rule (`plsql/triggers/`):** `BEFORE INSERT/UPDATE/DELETE` triggers block unauthorized weekday and registered `HOLIDAYS` changes on core tables with custom error `ORA-20001`.
+* **Autonomous Auditing:** Audit inserts run inside `PRAGMA AUTONOMOUS_TRANSACTION`, guaranteeing every `DENIED` attempt (capturing `AUDIT_ID`, `DB_USER`, `TABLE_NAME`, `OPERATION`, `RESULT`, `EVALUATED_DATE`, and `REASON`) persists in `DML_AUDIT_LOG` even after statement rollback.
+* **Role-Based Access Control (`plsql/triggers/04_security_rbac_and_sqli.sql`):** Implements strict least privilege across three dedicated roles and users (passwords replaced with `<your_password>` placeholders in source):
+  * `sw_viewer` (`role_sw_readonly`, `0M` quota): Read-only `SELECT` on `products`, `customers`, `orders` + `EXECUTE` on `prc_find_holiday_safe`.
+  * `sw_clerk` (`role_sw_clerk`, `5M` quota): `SELECT, INSERT, UPDATE` on `customers`, `orders`, `order_items`, `products`, `reorder_requests` (no `DELETE`, no `HOLIDAYS`, no `DML_AUDIT_LOG`; still enforced by Phase VI triggers).
+  * `sw_auditor` (`role_sw_auditor`, `0M` quota): Strictly read-only `SELECT` on `dml_audit_log`, `inventory_audit_log`, and `holidays` (cannot alter logs or read operational sales tables).
+* **SQL Injection Defense (`prc_find_holiday_vuln` vs. `prc_find_holiday_safe`):** Demonstrates how raw concatenation leaks the `HOLIDAYS` table via `' OR '1'='1`, then neutralizes it using two layers—Layer 1 `REGEXP_LIKE` input validation raising `ORA-20050`, and Layer 2 parameterized bind variables (`OPEN v_cur FOR ... WHERE holiday_name = :b_name USING p_name_input`).
+* **Phase VI Report:** [`docs/phase6_report.pdf`](docs/phase6_report.pdf)
