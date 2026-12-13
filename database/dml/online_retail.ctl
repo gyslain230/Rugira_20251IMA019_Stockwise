@@ -1,5 +1,5 @@
 -- ============================================================================
--- Student Name : Rugira Gyslain | Student ID : 20251IMA019 | Group : [UPDATE]
+-- Student Name : Rugira Gyslain | Student ID : 20251IMA019 | Group : B
 -- Project      : StockWise - Multi-Branch Retail Inventory & Automated Reorder
 -- File         : database/dml/online_retail.ctl (SQL*Loader Control File)
 -- Usage        : sqlldr userid=gyslain_admin/gyslain@//localhost:1521/tue_20251ima019_gyslain_sw_db.rvslabs.io control=database\dml\online_retail.ctl direct=true

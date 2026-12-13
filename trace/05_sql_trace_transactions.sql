@@ -1,5 +1,5 @@
 /*
- * Author      : Gyslain [Full Name]
+ * Author      : RUGIRA GYSLAIN
  * Student ID  : 20251IMA019
  * Group       : B
  * Project     : StockWise Inventory & Retail Management System (TUE_20251IMA019_GYSLAIN_SW_DB)
