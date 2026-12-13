@@ -9,7 +9,7 @@
 -- Script       : 04_views.sql
 -- Purpose      : Create 4 analytical, summary, and protected views (WITH READ ONLY & WITH CHECK OPTION) and verify each
 -- Tablespaces  : Data = STOCKWISE_DATA | Index = STOCKWISE_IDX
---                (Update tablespace names if your Phase III names differ)
+--                
 -- ============================================================================
 
 SET SERVEROUTPUT ON;
